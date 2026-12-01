@@ -56,45 +56,45 @@ var internal_height: int = 1080
 var pixel_texels_per_unit: float = 1.0
 
 func _ready() -> void:
-    _recompute_internal_resolution()
-    print("PixelStackConfig: modo=", active_mode, "res interna=", internal_resolution_percent, "%",
-          "píxel=", pixel_size, "capas=", stack_layers)
+	_recompute_internal_resolution()
+	print("PixelStackConfig: modo=", active_mode, "res interna=", internal_resolution_percent, "%",
+		"píxel=", pixel_size, "capas=", stack_layers)
 
 # --- Ajustes de resolución interna -----------------------------------------
 
 func set_internal_resolution_percent(value: int) -> void:
-    internal_resolution_percent = clamp(value, 25, 100)
-    _recompute_internal_resolution()
+	internal_resolution_percent = clamp(value, 25, 100)
+	_recompute_internal_resolution()
 
 func set_pixel_size(value: int) -> void:
-    pixel_size = clamp(value, 1, 8)
-    _recompute_texels()
+	pixel_size = clamp(value, 1, 8)
+	_recompute_texels()
 
 func set_active_mode(value: String) -> void:
-    active_mode = value
-    print("PixelStackConfig: modo cambiado a ", active_mode)
+	active_mode = value
+	print("PixelStackConfig: modo cambiado a ", active_mode)
 
 func set_shadows_enabled(value: bool) -> void:
-    shadows_enabled = value
+	shadows_enabled = value
 
 func set_effects_enabled(value: bool) -> void:
-    effects_enabled = value
+	effects_enabled = value
 
 func set_camera_distance(value: float) -> void:
-    camera_distance = clamp(value, 2.0, 20.0)
+	camera_distance = clamp(value, 2.0, 20.0)
 
 func _recompute_internal_resolution() -> void:
-    # Se llama con el tamaño del viewport desde PixelStackDemo para calcular
-    # el tamaño interno real en píxeles.
-    var base_w = 1920
-    var base_h = 1080
-    internal_width = clamp(int(base_w * internal_resolution_percent / 100.0), 160, 1920)
-    internal_height = clamp(int(base_h * internal_resolution_percent / 100.0), 144, 1080)
-    _recompute_texels()
+	# Se llama con el tamaño del viewport desde PixelStackDemo para calcular
+	# el tamaño interno real en píxeles.
+	var base_w = 1920
+	var base_h = 1080
+	internal_width = clamp(int(base_w * internal_resolution_percent / 100.0), 160, 1920)
+	internal_height = clamp(int(base_h * internal_resolution_percent / 100.0), 144, 1080)
+	_recompute_texels()
 
 func _recompute_texels() -> void:
-    # Texels por unidad de mundo aproximados para snapping de píxeles.
-    pixel_texels_per_unit = float(pixel_size) / max(camera_distance, 1.0)
+	# Texels por unidad de mundo aproximados para snapping de píxeles.
+	pixel_texels_per_unit = float(pixel_size) / max(camera_distance, 1.0)
 
 # --- Métricas del laboratorio ----------------------------------------------
 
@@ -107,38 +107,38 @@ var enemies_count: int = 0
 var available_memory_mb: int = -1  # -1 = no disponible en esta API
 
 func record_frame(delta: float, fps: float, frame_time_ms: float) -> void:
-    frame_count += 1
-    accumulated_time += delta
-    last_fps = fps
-    last_frame_time_ms = frame_time_ms
-    if accumulated_time >= 1.0:
-        accumulated_time = 0.0
-        frame_count = 0
+	frame_count += 1
+	accumulated_time += delta
+	last_fps = fps
+	last_frame_time_ms = frame_time_ms
+	if accumulated_time >= 1.0:
+		accumulated_time = 0.0
+		frame_count = 0
 
 func set_counters(objects: int, enemies: int) -> void:
-    objects_count = objects
-    enemies_count = enemies
+	objects_count = objects
+	enemies_count = enemies
 
 func set_available_memory_mb(mb: int) -> void:
-    available_memory_mb = mb
+	available_memory_mb = mb
 
 func get_metrics_snapshot() -> Dictionary:
-    return {
-        "mode": active_mode,
-        "fps": last_fps,
-        "frame_time_ms": last_frame_time_ms,
-        "internal_resolution_percent": internal_resolution_percent,
-        "internal_width": internal_width,
-        "internal_height": internal_height,
-        "pixel_size": pixel_size,
-        "stack_layers": stack_layers,
-        "shadows_enabled": shadows_enabled,
-        "effects_enabled": effects_enabled,
-        "camera_distance": camera_distance,
-        "objects_count": objects_count,
-        "enemies_count": enemies_count,
-        "available_memory_mb": available_memory_mb,
-    }
+	return {
+		"mode": active_mode,
+		"fps": last_fps,
+		"frame_time_ms": last_frame_time_ms,
+		"internal_resolution_percent": internal_resolution_percent,
+		"internal_width": internal_width,
+		"internal_height": internal_height,
+		"pixel_size": pixel_size,
+		"stack_layers": stack_layers,
+		"shadows_enabled": shadows_enabled,
+		"effects_enabled": effects_enabled,
+		"camera_distance": camera_distance,
+		"objects_count": objects_count,
+		"enemies_count": enemies_count,
+		"available_memory_mb": available_memory_mb,
+	}
 
 func is_mode_valid(mode: String) -> bool:
-    return mode in ["volumetric", "pixelated", "hybrid"]
+	return mode in ["volumetric", "pixelated", "hybrid"]

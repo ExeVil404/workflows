@@ -1,4 +1,4 @@
-extends Node
+extends Node3D
 
 # Interactable - Interfaz base reutilizable para objetos interactuables.
 # Cualquier nodo que agregue este script (o lo herede) se vuelve detectable por
@@ -21,37 +21,37 @@ var player_in_range: Node = null
 # --- API pública -------------------------------------------------------------
 
 func can_interact(player: Node) -> bool:
-    if not interaction_enabled:
-        return false
-    if player_in_range != player:
-        return false
-    return true
+	if not interaction_enabled:
+		return false
+	if player_in_range != player:
+		return false
+	return true
 
 func interact(player: Node) -> void:
-    if not can_interact(player):
-        return
-    is_interacting = true
-    interacted.emit(player)
-    print("Interactable: ", name, " interactuado por ", player.name)
+	if not can_interact(player):
+		return
+	is_interacting = true
+	interacted.emit(player)
+	print("Interactable: ", name, " interactuado por ", player.name)
 
 func on_player_entered(player: Node) -> void:
-    player_in_range = player
-    prompt_shown.emit(prompt_text)
+	player_in_range = player
+	prompt_shown.emit(prompt_text)
 
 func on_player_exited(player: Node) -> void:
-    if player_in_range == player:
-        player_in_range = null
-        prompt_hidden.emit()
+	if player_in_range == player:
+		player_in_range = null
+		prompt_hidden.emit()
 
 func set_interaction_enabled(enabled: bool) -> void:
-    interaction_enabled = enabled
+	interaction_enabled = enabled
 
 func set_prompt_text(text: String) -> void:
-    prompt_text = text
+	prompt_text = text
 
 # --- Utilidad: distancia al jugador -----------------------------------------
 
 func distance_to_player(player: Node) -> float:
-    if player is Node3D and self is Node3D:
-        return (self as Node3D).global_position.distance_to(player.global_position)
-    return 99999.0
+	if player is Node3D:
+		return global_position.distance_to(player.global_position)
+	return 99999.0

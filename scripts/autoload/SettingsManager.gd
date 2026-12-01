@@ -131,13 +131,9 @@ func apply_preset(name: String) -> void:
 
 func apply_to_engine() -> void:
 	# Target FPS.
-	Engine.target_frames_per_second = target_fps
+	Engine.max_fps = target_fps
 	# VSync.
 	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_ENABLED if vsync_enabled else DisplayServer.VSYNC_DISABLED)
-	# Sombras por defecto (si RenderingServer disponible).
-	var rs = RenderingServer
-	if rs:
-		rs.set_default_shadow_mode(RenderingServer.SHADOW_ENABLED if shadows_enabled else RenderingServer.SHADOW_DISABLED)
 	# Nota: la resolución interna y el modo pixelado se aplican desde
 	# PixelStackDemo / Viewport, no desde aquí directamente.
 	settings_applied.emit()
@@ -181,19 +177,18 @@ func _load() -> void:
 	var result = JSON.parse_string(text)
 	if typeof(result) == TYPE_DICTIONARY:
 		for key in result.keys():
-			if has_key(key):
-				# Aplicar solo campos conocidos para evitar datos corruptos.
-				match key:
-					"camera_sensitivity": set_camera_sensitivity(result[key])
-					"control_size_percent": set_control_size_percent(result[key])
-					"volume_master": set_volume_master(result[key])
-					"volume_sfx": set_volume_sfx(result[key])
-					"graphics_quality": set_graphics_quality(String(result[key]))
-					"target_fps": set_target_fps(int(result[key]))
-					"internal_resolution_percent": set_internal_resolution_percent(int(result[key]))
-					"shadows_enabled": set_shadows_enabled(bool(result[key]))
-					"pixelstack_mode": set_pixelstack_mode(String(result[key]))
-					"pixel_size": set_pixel_size(int(result[key]))
+			# Aplicar solo campos conocidos para evitar datos corruptos.
+			match key:
+				"camera_sensitivity": set_camera_sensitivity(result[key])
+				"control_size_percent": set_control_size_percent(result[key])
+				"volume_master": set_volume_master(result[key])
+				"volume_sfx": set_volume_sfx(result[key])
+				"graphics_quality": set_graphics_quality(String(result[key]))
+				"target_fps": set_target_fps(int(result[key]))
+				"internal_resolution_percent": set_internal_resolution_percent(int(result[key]))
+				"shadows_enabled": set_shadows_enabled(bool(result[key]))
+				"pixelstack_mode": set_pixelstack_mode(String(result[key]))
+				"pixel_size": set_pixel_size(int(result[key]))
 		print("SettingsManager: ajustes cargados desde ", SAVE_PATH)
 
 # Comprobar si existe guardado local (para UI).

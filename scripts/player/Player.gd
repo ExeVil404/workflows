@@ -1,5 +1,7 @@
 extends CharacterBody3D
 
+class_name Player
+
 # Player - Personaje controlable en tercera persona (CharacterBody3D).
 # Máquina de estados: Idle, Move, Attack, Dodge, Hit, Dead.
 # Movimiento relativo a la cámara, aceleración/desaceleración, rotación gradual,
@@ -60,13 +62,13 @@ var game_manager: Node = null
 # --- Estado interno ----------------------------------------------------------
 var current_state: State = State.IDLE
 	set(value):
-	    if current_state == value:
-	        return
-	    var previous = current_state
-	    current_state = value
-	    _on_exit_state(previous)
-	    _on_enter_state(value)
-	    state_changed.emit(previous, value)
+		if current_state == value:
+			return
+		var previous = current_state
+		current_state = value
+		_on_exit_state(previous)
+		_on_enter_state(value)
+		state_changed.emit(previous, value)
 
 var velocity_input: Vector3 = Vector3.ZERO
 var move_direction: Vector3 = Vector3.ZERO
@@ -91,15 +93,15 @@ var hit_reaction_timer: float = 0.0
 
 func _ready() -> void:
 	if not health:
-	    health = $Health
+		health = $Health
 	if health:
-	    health.died.connect(_on_health_died)
-	    health.respawned.connect(_on_health_respawned)
-	    health.damaged.connect(_on_health_damaged)
+		health.died.connect(_on_health_died)
+		health.respawned.connect(_on_health_respawned)
+		health.damaged.connect(_on_health_damaged)
 	# Desactivar hitbox al inicio.
 	if hitbox:
-	    hitbox.monitoring = false
-	    hitbox.monitorable = false
+		hitbox.monitoring = false
+		hitbox.monitorable = false
 	current_state = State.IDLE
 	print("Player: listo. Estado=", current_state)
 
@@ -108,16 +110,16 @@ func _physics_process(delta: float) -> void:
 	_update_timers(delta)
 
 	match current_state:
-	    State.IDLE: _process_idle(delta)
-	    State.MOVE: _process_move(delta)
-	    State.ATTACK: _process_attack(delta)
-	    State.DODGE: _process_dodge(delta)
-	    State.HIT: _process_hit(delta)
-	    State.DEAD: _process_dead(delta)
+		State.IDLE: _process_idle(delta)
+		State.MOVE: _process_move(delta)
+		State.ATTACK: _process_attack(delta)
+		State.DODGE: _process_dodge(delta)
+		State.HIT: _process_hit(delta)
+		State.DEAD: _process_dead(delta)
 
 	# Aplicar gravedad siempre que no esté en el suelo (salvo muerto).
 	if current_state != State.DEAD and not is_on_floor():
-	    velocity.y += gravity * delta
+		velocity.y += gravity * delta
 
 	move_and_slide()
 
@@ -125,54 +127,54 @@ func _physics_process(delta: float) -> void:
 
 func _update_timers(delta: float) -> void:
 	if combo_timer > 0:
-	    combo_timer -= delta
-	    if combo_timer <= 0:
-	        combo_timer = 0
-	        combo_index = 0
+		combo_timer -= delta
+		if combo_timer <= 0:
+			combo_timer = 0
+			combo_index = 0
 	if attack_timer > 0:
-	    attack_timer -= delta
-	    if attack_timer <= 0:
-	        attack_timer = 0
-	        can_attack = true
+		attack_timer -= delta
+		if attack_timer <= 0:
+			attack_timer = 0
+			can_attack = true
 	if hitbox_timer > 0:
-	    hitbox_timer -= delta
-	    if hitbox_timer <= 0:
-	        hitbox_timer = 0
-	        _deactivate_hitbox()
+		hitbox_timer -= delta
+		if hitbox_timer <= 0:
+			hitbox_timer = 0
+			_deactivate_hitbox()
 	if dodge_cooldown_timer > 0:
-	    dodge_cooldown_timer -= delta
-	    if dodge_cooldown_timer <= 0:
-	        dodge_cooldown_timer = 0
+		dodge_cooldown_timer -= delta
+		if dodge_cooldown_timer <= 0:
+			dodge_cooldown_timer = 0
 	if hit_reaction_timer > 0:
-	    hit_reaction_timer -= delta
-	    if hit_reaction_timer <= 0:
-	        hit_reaction_timer = 0
+		hit_reaction_timer -= delta
+		if hit_reaction_timer <= 0:
+			hit_reaction_timer = 0
 
 # --- Máquina de estados: entrada / salida ------------------------------------
 
 func _on_enter_state(new_state: State) -> void:
 	match new_state:
-	    State.IDLE:
-	        _animate("idle")
-	    State.MOVE:
-	        _animate("run")
-	    State.ATTACK:
-	        _start_attack()
-	    State.DODGE:
-	        _start_dodge()
-	    State.HIT:
-	        _start_hit_reaction()
-	    State.DEAD:
-	        _start_death()
+		State.IDLE:
+			_animate("idle")
+		State.MOVE:
+			_animate("run")
+		State.ATTACK:
+			_start_attack()
+		State.DODGE:
+			_start_dodge()
+		State.HIT:
+			_start_hit_reaction()
+		State.DEAD:
+			_start_death()
 
 func _on_exit_state(old_state: State) -> void:
 	match old_state:
-	    State.ATTACK:
-	        _deactivate_hitbox()
-	    State.DODGE:
-	        pass
-	    State.HIT:
-	        pass
+		State.ATTACK:
+			_deactivate_hitbox()
+		State.DODGE:
+			pass
+		State.HIT:
+			pass
 
 # --- Procesamiento por estado ------------------------------------------------
 
@@ -183,20 +185,20 @@ func _process_idle(delta: float) -> void:
 
 	# Transiciones.
 	if _is_dead():
-	    current_state = State.DEAD
-	    return
+		current_state = State.DEAD
+		return
 	if _is_hit_reaction():
-	    current_state = State.HIT
-	    return
+		current_state = State.HIT
+		return
 	if Input.is_action_just_pressed("dodge") and _can_dodge():
-	    current_state = State.DODGE
-	    return
+		current_state = State.DODGE
+		return
 	if Input.is_action_just_pressed("attack") and can_attack:
-	    current_state = State.ATTACK
-	    return
+		current_state = State.ATTACK
+		return
 	if velocity_input.length() > 0.1:
-	    current_state = State.MOVE
-	    return
+		current_state = State.MOVE
+		return
 
 	_apply_facing_rotation(delta)
 
@@ -207,20 +209,20 @@ func _process_move(delta: float) -> void:
 
 	# Transiciones.
 	if _is_dead():
-	    current_state = State.DEAD
-	    return
+		current_state = State.DEAD
+		return
 	if _is_hit_reaction():
-	    current_state = State.HIT
-	    return
+		current_state = State.HIT
+		return
 	if Input.is_action_just_pressed("dodge") and _can_dodge():
-	    current_state = State.DODGE
-	    return
+		current_state = State.DODGE
+		return
 	if Input.is_action_just_pressed("attack") and can_attack:
-	    current_state = State.ATTACK
-	    return
+		current_state = State.ATTACK
+		return
 	if velocity_input.length() <= 0.1:
-	    current_state = State.IDLE
-	    return
+		current_state = State.IDLE
+		return
 
 	_apply_facing_rotation(delta)
 
@@ -230,15 +232,15 @@ func _process_attack(delta: float) -> void:
 
 	# Actualizar hitbox durante la ventana activa.
 	if hitbox_timer > 0:
-	    _refresh_hitbox_position()
+		_refresh_hitbox_position()
 
 	# Transición: volver a IDLE/MOVE al terminar el ataque.
 	if attack_timer <= 0 and hitbox_timer <= 0:
-	    if velocity_input.length() > 0.1:
-	        current_state = State.MOVE
-	    else:
-	        current_state = State.IDLE
-	    return
+		if velocity_input.length() > 0.1:
+			current_state = State.MOVE
+		else:
+			current_state = State.IDLE
+		return
 
 	# Rotar hacia la dirección de ataque (frente por defecto).
 	_apply_facing_rotation(delta)
@@ -247,43 +249,43 @@ func _process_dodge(delta: float) -> void:
 	velocity = dodge_velocity
 
 	if dodge_timer <= 0:
-	    # Fin de la esquiva.
-	    _end_dodge()
-	    if velocity_input.length() > 0.1:
-	        current_state = State.MOVE
-	    else:
-	        current_state = State.IDLE
-	    return
+		# Fin de la esquiva.
+		_end_dodge()
+		if velocity_input.length() > 0.1:
+			current_state = State.MOVE
+		else:
+			current_state = State.IDLE
+		return
 
 func _process_hit(delta: float) -> void:
 	velocity = velocity.move_toward(Vector3.ZERO, deceleration * delta)
 	_animate("hit")
 
 	if hit_reaction_timer <= 0:
-	    if _is_dead():
-	        current_state = State.DEAD
-	    elif velocity_input.length() > 0.1:
-	        current_state = State.MOVE
-	    else:
-	        current_state = State.IDLE
+		if _is_dead():
+			current_state = State.DEAD
+		elif velocity_input.length() > 0.1:
+			current_state = State.MOVE
+		else:
+			current_state = State.IDLE
 
 func _process_dead(delta: float) -> void:
 	velocity = Vector3.ZERO
 	_animate("death")
 	# Desactivar colisión.
 	if collision_shape:
-	    collision_shape.disabled = true
+		collision_shape.disabled = true
 
 # --- Entrada y movimiento ----------------------------------------------------
 
 func _get_camera_relative_move_direction() -> Vector3:
 	if not camera_pivot:
-	    # Fallback: dirección del nodo mismo.
-	    var forward = -global_transform.basis.z
-	    var right = global_transform.basis.x
-	    forward.y = 0
-	    right.y = 0
-	    return (forward * velocity_input.z + right * velocity_input.x).normalized()
+		# Fallback: dirección del nodo mismo.
+		var forward = -global_transform.basis.z
+		var right = global_transform.basis.x
+		forward.y = 0
+		right.y = 0
+		return (forward * velocity_input.z + right * velocity_input.x).normalized()
 
 	var cam_forward = -camera_pivot.global_transform.basis.z
 	var cam_right = camera_pivot.global_transform.basis.x
@@ -297,15 +299,15 @@ func _get_camera_relative_move_direction() -> Vector3:
 
 func _current_move_speed() -> float:
 	if sprint_enabled and Input.is_action_pressed("sprint"):
-	    return sprint_speed
+		return sprint_speed
 	return walk_speed
 
 func _apply_facing_rotation(delta: float) -> void:
 	var move_dir = move_direction
 	if move_dir.length() < 0.01:
-	    move_dir = facing_direction
+		move_dir = facing_direction
 	if move_dir.length() < 0.01:
-	    return
+		return
 
 	var target_y = -atan2(move_dir.x, move_dir.z)
 	var current_y = rotation.y
@@ -317,13 +319,13 @@ func _apply_facing_rotation(delta: float) -> void:
 
 func _start_attack() -> void:
 	if not can_attack:
-	    return
+		return
 	can_attack = false
 	attack_timer = attack_cooldown
 	combo_timer = combo_window
 	combo_index += 1
 	if combo_index > 3:
-	    combo_index = 1
+		combo_index = 1
 
 	_animate("attack_" + str(combo_index))
 	attacked.emit(combo_index)
@@ -334,12 +336,12 @@ func _start_attack() -> void:
 
 	# Notificar al CombatController si existe (golpe confirmado se registra allí).
 	if combat_controller and combat_controller.has_method("register_attack_hit"):
-	    # Se llamará realmente cuando el hitbox detecte un enemigo.
-	    pass
+		# Se llamará realmente cuando el hitbox detecte un enemigo.
+		pass
 
 func _activate_hitbox() -> void:
 	if not hitbox:
-	    return
+		return
 	hitbox.monitoring = true
 	hitbox.monitorable = true
 	hitbox.collision_layer = 2  # ataque
@@ -348,7 +350,7 @@ func _activate_hitbox() -> void:
 
 func _refresh_hitbox_position() -> void:
 	if not hitbox:
-	    return
+		return
 	# Posicionar el hitbox delante del jugador.
 	var front = -global_transform.basis.z
 	front.y = 0
@@ -357,20 +359,20 @@ func _refresh_hitbox_position() -> void:
 
 func _deactivate_hitbox() -> void:
 	if hitbox:
-	    hitbox.monitoring = false
-	    hitbox.monitorable = false
+		hitbox.monitoring = false
+		hitbox.monitorable = false
 
 # Detectar golpes mediante el área del hitbox.
 func _on_hitbox_body_entered(body: Node) -> void:
 	if hitbox_timer <= 0:
-	    return
+		return
 	var health_node = body.get_node_or_null("Health") or body.get_node_or_null("../Health")
 	if health_node and health_node.has_method("take_damage"):
-	    health_node.take_damage(attack_damage)
-	    print("Player: golpe a ", body.name, " daño=", attack_damage)
-	    # Registrar golpe confirmado en el CombatController.
-	    if combat_controller and combat_controller.has_method("on_hit_confirmed"):
-	        combat_controller.on_hit_confirmed(body, attack_damage)
+		health_node.take_damage(attack_damage)
+		print("Player: golpe a ", body.name, " daño=", attack_damage)
+		# Registrar golpe confirmado en el CombatController.
+		if combat_controller and combat_controller.has_method("on_hit_confirmed"):
+			combat_controller.on_hit_confirmed(body, attack_damage)
 
 # --- Esquiva -----------------------------------------------------------------
 
@@ -381,7 +383,7 @@ func _start_dodge() -> void:
 	# Dirección de esquiva: dirección de movimiento; si no hay, frente.
 	var dir = move_direction
 	if dir.length() < 0.01:
-	    dir = facing_direction
+		dir = facing_direction
 	dir.y = 0
 	dir = dir.normalized()
 
@@ -390,7 +392,7 @@ func _start_dodge() -> void:
 	dodge_cooldown_timer = dodge_cooldown
 
 	if dodge_invulnerable and health:
-	    health.force_invulnerable(dodge_invulnerable_seconds)
+		health.force_invulnerable(dodge_invulnerable_seconds)
 
 	_animate("dodge")
 	dodged.emit(dir)
@@ -422,7 +424,7 @@ func _start_death() -> void:
 
 func interact() -> void:
 	if current_state == State.DEAD or current_state == State.HIT:
-	    return
+		return
 	interacted.emit()
 	print("Player: interacción")
 
@@ -432,15 +434,15 @@ func _animate(animation_name: String) -> void:
 	# Intenta reproducir en AnimationPlayer si existe.
 	var anim_player = get_node_or_null("AnimationPlayer")
 	if anim_player and anim_player.has_animation(animation_name):
-	    anim_player.play(animation_name)
-	    return
+		anim_player.play(animation_name)
+		return
 	# Fallback: voltear sprite hacia la dirección de movimiento (personaje provisional).
 	if sprite:
-	    var dir = move_direction
-	    if dir.length() < 0.01:
-	        dir = facing_direction
-	    # Voltear horizontalmente según el eje X de la dirección.
-	    sprite.flip_h = dir.x < 0
+		var dir = move_direction
+		if dir.length() < 0.01:
+			dir = facing_direction
+		# Voltear horizontalmente según el eje X de la dirección.
+		sprite.flip_h = dir.x < 0
 
 # --- API pública -------------------------------------------------------------
 
@@ -468,7 +470,7 @@ func is_dodging() -> bool:
 func respawn_at(position: Vector3) -> void:
 	global_position = position
 	if collision_shape:
-	    collision_shape.disabled = false
+		collision_shape.disabled = false
 	velocity = Vector3.ZERO
 	combo_index = 0
 	combo_timer = 0
@@ -478,7 +480,7 @@ func respawn_at(position: Vector3) -> void:
 	dodge_cooldown_timer = 0
 	hit_reaction_timer = 0
 	if health:
-	    health.respawn(position)
+		health.respawn(position)
 	current_state = State.IDLE
 	print("Player: respawn en ", position)
 
@@ -493,4 +495,4 @@ func _on_health_respawned() -> void:
 func _on_health_damaged(amount: int, current: int) -> void:
 	hit_taken.emit(amount, current)
 	if current_state != State.DEAD:
-	    current_state = State.HIT
+		current_state = State.HIT

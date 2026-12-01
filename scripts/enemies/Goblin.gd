@@ -1,5 +1,7 @@
 extends CharacterBody3D
 
+class_name Goblin
+
 # Goblin - Enemigo con IA básica.
 # Máquina de estados: Idle, Patrol, Detect, Chase, Attack, Hit, Dead.
 # Detección por distancia (y opcional línea de visión), persecución con
@@ -258,6 +260,10 @@ func _process_attack(delta: float) -> void:
 	var dir = (player.global_position - global_position)
 	dir.y = 0
 	_rotate_toward(dir.normalized(), delta)
+
+func _process_dead(delta: float) -> void:
+	velocity = Vector3.ZERO
+	_animate("death")
 
 # --- Ataque ------------------------------------------------------------------
 

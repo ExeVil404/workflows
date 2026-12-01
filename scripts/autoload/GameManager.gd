@@ -173,16 +173,9 @@ func restart_test() -> void:
 # --- Ajustes -----------------------------------------------------------------
 
 func _apply_settings() -> void:
-	if SettingsManager:
-		# Aplicar calidad, FPS, sombras, resolución interna al servidor de renderizado.
-		var rendering_server = RenderingServer
-		if rendering_server:
-			# Qualidad de sombras.
-			var shadow_mode = SettingsManager.shadow_quality
-			rendering_server.set_default_shadow_mode(shadow_mode)
-			# FPS objetivo.
-			Engine.time_scale = 1.0
-			# Nota: el target FPS se aplica en SettingsManager.apply_to_engine().
+	# La calidad, FPS, sombras y resolución interna se aplican desde
+	# SettingsManager.apply_to_engine() y PixelStackDemo.
+	Engine.time_scale = 1.0
 	settings_applied.emit()
 
 func apply_settings() -> void:
