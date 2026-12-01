@@ -265,6 +265,12 @@ func _process_dead(delta: float) -> void:
 	velocity = Vector3.ZERO
 	_animate("death")
 
+func _process_hit(delta: float) -> void:
+	velocity = velocity.move_toward(Vector3.ZERO, deceleration(delta))
+
+func deceleration(delta: float) -> float:
+	return 10.0 * delta
+
 # --- Ataque ------------------------------------------------------------------
 
 func _perform_attack() -> void:

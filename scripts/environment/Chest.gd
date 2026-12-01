@@ -111,7 +111,7 @@ func is_chest_opened() -> bool:
 func set_game_manager(manager: Node) -> void:
 	game_manager = manager
 
-func set_reward(item: str, amount: int, xp: int) -> void:
+func set_reward(item: String, amount: int, xp: int) -> void:
 	reward_item = item
 	reward_amount = amount
 	reward_xp = xp

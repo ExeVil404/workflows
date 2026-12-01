@@ -46,10 +46,23 @@ jobs:
           cp /tmp/tpz/templates/* ~/.local/share/godot/export_templates/4.2.2.stable/
           ls -la ~/.local/share/godot/export_templates/4.2.2.stable/
 
+      - name: Configure Godot editor settings (Android SDK path)
+        run: |
+          mkdir -p ~/.config/godot
+          cat > ~/.config/godot/editor_settings-4.tres <<'EOF'
+          [gd_resource type="EditorSettings" format=3]
+
+          [resource]
+          export/android/android_sdk_path = "/home/runner/android-sdk"
+          export/android/java_sdk_path = "/usr/lib/jvm/java-17-openjdk-amd64"
+          export/android/force_landscape = true
+          EOF
+          cat ~/.config/godot/editor_settings-4.tres
+
       - name: Export Android APK
         run: |
           mkdir -p export/builds
-          xvfb-run -a "$GODOT_BIN" --headless --export-release "Android Debug" export/builds/PixelStackARPG.apk
+          xvfb-run -a "$GODOT_BIN" --headless --path . --export-debug "Android Debug" export/builds/PixelStackARPG.apk
           ls -la export/builds/
 
       - name: Upload APK artifact
