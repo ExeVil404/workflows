@@ -33,7 +33,7 @@ jobs:
 
       - name: Download Godot 4.x
         run: |
-          wget -q https://github.com/godotengine/godot/releases/download/4.2.2/Godot_v4.2.2-stable_linux.x86_64.zip -O godot.zip
+          wget --tries=3 --retry-connrefused --waitretry=5 https://github.com/godotengine/godot/releases/download/4.2.2-stable/Godot_v4.2.2-stable_linux.x86_64.zip -O godot.zip
           unzip -q godot.zip
           chmod +x Godot_v4.2.2-stable_linux.x86_64
           echo "GODOT_BIN=$PWD/Godot_v4.2.2-stable_linux.x86_64" >> $GITHUB_ENV
