@@ -15,7 +15,7 @@ jobs:
       - name: Install system dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y openjdk-17-jdk wget unzip xvfb libgl1-mesa-glx libegl1-mesa
+          sudo apt-get install -y openjdk-17-jdk wget unzip xvfb libgl1 libegl1
 
       - name: Set up Android SDK
         run: |
