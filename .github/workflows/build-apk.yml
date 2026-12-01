@@ -1,0 +1,58 @@
+name: Build Android APK
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Install system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y openjdk-17-jdk wget unzip xvfb libgl1-mesa-glx libegl1-mesa
+
+      - name: Set up Android SDK
+        run: |
+          mkdir -p $HOME/android-sdk/cmdline-tools
+          cd $HOME/android-sdk/cmdline-tools
+          wget -q https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip -o cmdline-tools.zip
+          unzip -q cmdline-tools.zip
+          mv cmdline-tools latest
+          echo "ANDROID_SDK_ROOT=$HOME/android-sdk" >> $GITHUB_ENV
+          echo "ANDROID_HOME=$HOME/android-sdk" >> $GITHUB_ENV
+          echo "$HOME/android-sdk/cmdline-tools/latest/bin" >> $GITHUB_PATH
+          echo "$HOME/android-sdk/platform-tools" >> $GITHUB_PATH
+          yes | sdkmanager --licenses
+          sdkmanager "platform-tools" "platforms;android-34" "build-tools;34.0.0" "ndk;25.1.8937393"
+
+      - name: Download Godot 4.x
+        run: |
+          wget -q https://github.com/godotengine/godot/releases/download/4.2.2/Godot_v4.2.2-stable_linux.x86_64.zip -O godot.zip
+          unzip -q godot.zip
+          chmod +x Godot_v4.2.2-stable_linux.x86_64
+          echo "GODOT_BIN=$PWD/Godot_v4.2.2-stable_linux.x86_64" >> $GITHUB_ENV
+
+      - name: Install Android export templates
+        run: |
+          mkdir -p ~/.local/share/godot/export_templates
+          wget -q https://github.com/godotengine/godot/releases/download/4.2.2/Godot_v4.2.2-stable_export.tpz -O export.tpz
+          unzip -q export.tpz -d ~/.local/share/godot/export_templates/
+          ls -la ~/.local/share/godot/export_templates/
+
+      - name: Export Android APK
+        run: |
+          mkdir -p export/builds
+          xvfb-run -a "$GODOT_BIN" --headless --export-release "Android Debug" export/builds/PixelStackARPG.apk
+          ls -la export/builds/
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: PixelStackARPG-APK
+          path: export/builds/PixelStackARPG.apk

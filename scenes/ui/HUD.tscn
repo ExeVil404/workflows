@@ -1,0 +1,141 @@
+[gd_scene load_steps=3 format=3 uid="uid://hud001"]
+
+[ext_resource path="res://scripts/ui/HUD.gd" type="Script" id="1"]
+
+[node name="HUD" type="CanvasLayer"]
+script = ExtResource("1")
+layers = [4]
+
+[node name="HpContainer" type="MarginContainer" parent="."]
+anchor_left = 0.02
+anchor_top = 0.02
+anchor_right = 0.3
+anchor_bottom = 0.1
+margin_left = 0
+margin_top = 0
+margin_right = 0
+margin_bottom = 0
+
+[node name="HpBar" type="ProgressBar" parent="HpContainer"]
+anchor_left = 0.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.9
+margin_left = 0
+margin_top = 20
+margin_right = 0
+margin_bottom = 0
+min_value = 0
+max_value = 100
+value = 100
+
+[node name="HpLabel" type="Label" parent="HpContainer"]
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 0.5
+text = "HP: 100/100"
+
+[node name="LevelLabel" type="Label" parent="."]
+anchor_left = 0.02
+anchor_top = 0.1
+anchor_right = 0.3
+anchor_bottom = 0.16
+text = "Nivel: 1"
+
+[node name="XpContainer" type="MarginContainer" parent="."]
+anchor_left = 0.02
+anchor_top = 0.17
+anchor_right = 0.5
+anchor_bottom = 0.26
+margin_left = 0
+margin_top = 0
+margin_right = 0
+margin_bottom = 0
+
+[node name="XpBar" type="ProgressBar" parent="XpContainer"]
+anchor_left = 0.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.9
+min_value = 0
+max_value = 100
+value = 0
+
+[node name="XpLabel" type="Label" parent="XpContainer"]
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 0.5
+text = "XP: 0/100"
+
+[node name="InteractPrompt" type="Label" parent="."]
+anchor_left = 0.38
+anchor_top = 0.02
+anchor_right = 0.62
+anchor_bottom = 0.08
+text = "E Interactar"
+visible = false
+align = 2
+valign = 1
+
+[node name="PauseButton" type="Button" parent="."]
+anchor_left = 0.94
+anchor_top = 0.02
+anchor_right = 0.98
+anchor_bottom = 0.08
+text = "Pausa"
+
+[node name="EnemyHpContainer" type="MarginContainer" parent="."]
+anchor_left = 0.38
+anchor_top = 0.02
+anchor_right = 0.62
+anchor_bottom = 0.1
+visible = false
+margin_left = 0
+margin_top = 0
+margin_right = 0
+margin_bottom = 0
+
+[node name="EnemyHpBar" type="ProgressBar" parent="EnemyHpContainer"]
+anchor_left = 0.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.9
+min_value = 0
+max_value = 100
+value = 100
+
+[node name="EnemyHpLabel" type="Label" parent="EnemyHpContainer"]
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 0.5
+text = "Enemigo"
+
+[node name="DamageFeedback" type="Label" parent="."]
+anchor_left = 0.45
+anchor_top = 0.4
+anchor_right = 0.55
+anchor_bottom = 0.46
+text = "- 10"
+visible = false
+align = 2
+
+[node name="XpFeedback" type="Label" parent="."]
+anchor_left = 0.45
+anchor_top = 0.5
+anchor_right = 0.55
+anchor_bottom = 0.56
+text = "+ 25 XP"
+visible = false
+align = 2
+
+[node name="LevelUpFeedback" type="Label" parent="."]
+anchor_left = 0.35
+anchor_top = 0.3
+anchor_right = 0.65
+anchor_bottom = 0.38
+text = "¡Nivel alcanzado!"
+visible = false
+align = 2

@@ -1,0 +1,26 @@
+[gd_scene load_steps=2 format=3 uid="uid://pause001"]
+
+[ext_resource path="res://scripts/ui/PauseMenu.gd" type="Script" id="1"]
+
+[node name="PauseMenu" type="CanvasLayer"]
+script = ExtResource("1")
+layers = [6]
+
+[node name="Container" type="CenterContainer" parent="."]
+visible = false
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Container"]
+alignment = 2
+custom_minimum_size = Vector2(300, 300)
+
+[node name="ResumeButton" type="Button" parent="VBoxContainer"]
+text = "Reanudar"
+
+[node name="RestartButton" type="Button" parent="VBoxContainer"]
+text = "Reiniciar prueba"
+
+[node name="SettingsButton" type="Button" parent="VBoxContainer"]
+text = "Ajustes"
+
+[node name="ExitButton" type="Button" parent="VBoxContainer"]
+text = "Salir"

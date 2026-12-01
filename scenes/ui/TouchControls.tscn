@@ -1,0 +1,80 @@
+[gd_scene load_steps=2 format=3 uid="uid://touch001"]
+
+[ext_resource path="res://scripts/ui/TouchControls.gd" type="Script" id="1"]
+
+[node name="TouchControls" type="CanvasLayer"]
+script = ExtResource("1")
+layers = [5]
+
+[node name="JoystickContainer" type="Control" parent="."]
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 0.35
+anchor_bottom = 1.0
+
+[node name="JoystickBg" type="ColorRect" parent="JoystickContainer"]
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 40
+offset_top = 40
+offset_right = 280
+offset_bottom = 280
+color = Color(1, 1, 1, 0.15)
+
+[node name="JoystickKnob" type="ColorRect" parent="JoystickContainer"]
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 90
+offset_top = 90
+offset_right = 230
+offset_bottom = 230
+color = Color(1, 1, 1, 0.6)
+
+[node name="Buttons" type="Control" parent="."]
+anchor_left = 0.65
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="AttackButton" type="Button" parent="Buttons"]
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 40
+offset_top = 40
+offset_right = 180
+offset_bottom = 180
+text = "Ataque"
+
+[node name="DodgeButton" type="Button" parent="Buttons"]
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 200
+offset_top = 40
+offset_right = 340
+offset_bottom = 180
+text = "Esquiva"
+
+[node name="InteractButton" type="Button" parent="Buttons"]
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 40
+offset_top = 200
+offset_right = 180
+offset_bottom = 340
+text = "Interactuar"
+
+[node name="CameraZone" type="Control" parent="."]
+anchor_left = 0.35
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 0.75

@@ -1,0 +1,57 @@
+[gd_scene load_steps=2 format=3 uid="uid://settings001"]
+
+[ext_resource path="res://scripts/ui/SettingsMenu.gd" type="Script" id="1"]
+
+[node name="SettingsMenu" type="CanvasLayer"]
+script = ExtResource("1")
+layers = [7]
+
+[node name="Container" type="CenterContainer" parent="."]
+visible = false
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Container"]
+alignment = 2
+custom_minimum_size = Vector2(340, 420)
+
+[node name="SensitivityLabel" type="Label" parent="VBoxContainer"]
+text = "Sensibilidad cámara: 1.0"
+
+[node name="SensitivitySlider" type="HSlider" parent="VBoxContainer"]
+min_value = 0.1
+max_value = 3.0
+step = 0.1
+value = 1.0
+custom_minimum_size = Vector2(260, 0)
+
+[node name="ControlSizeLabel" type="Label" parent="VBoxContainer"]
+text = "Tamaño controles: 100%"
+
+[node name="ControlSizeSlider" type="HSlider" parent="VBoxContainer"]
+min_value = 50
+max_value = 200
+step = 10
+value = 100
+custom_minimum_size = Vector2(260, 0)
+
+[node name="VolumeLabel" type="Label" parent="VBoxContainer"]
+text = "Volumen: 80%"
+
+[node name="VolumeSlider" type="HSlider" parent="VBoxContainer"]
+min_value = 0
+max_value = 1
+step = 0.05
+value = 0.8
+custom_minimum_size = Vector2(260, 0)
+
+[node name="FpsOption" type="OptionButton" parent="VBoxContainer"]
+
+[node name="ResolutionOption" type="OptionButton" parent="VBoxContainer"]
+
+[node name="ShadowsCheck" type="CheckButton" parent="VBoxContainer"]
+text = "Sombras activadas"
+button_pressed = true
+
+[node name="PresetOption" type="OptionButton" parent="VBoxContainer"]
+
+[node name="BackButton" type="Button" parent="VBoxContainer"]
+text = "Volver"
