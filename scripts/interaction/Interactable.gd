@@ -52,6 +52,6 @@ func set_prompt_text(text: String) -> void:
 # --- Utilidad: distancia al jugador -----------------------------------------
 
 func distance_to_player(player: Node) -> float:
-    if player is Node3D:
-        return global_position.distance_to(player.global_position)
+    if player is Node3D and self is Node3D:
+        return (self as Node3D).global_position.distance_to(player.global_position)
     return 99999.0

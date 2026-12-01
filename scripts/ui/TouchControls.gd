@@ -48,21 +48,21 @@ func _ready() -> void:
     interact_button.pressed.connect(_on_interact_pressed)
     # Ocultar knob hasta que haya toque.
     joystick_knob.visible = false
-    last_screen_size = get_viewport_rect().size
+    last_screen_size = get_viewport().get_visible_rect().size
     print("TouchControls: listo")
 
 func _resize_notification() -> void:
     _apply_control_size()
 
 func _notification(what: int) -> void:
-    if what == NotificationRESIZED:
+    if what == NOTIFICATION_RESIZED:
         _apply_control_size()
 
 # --- Tamaño de controles -----------------------------------------------------
 
 func _apply_control_size() -> void:
     var scale = control_size_percent / 100.0
-    var vp = get_viewport_rect().size
+    var vp = get_viewport().get_visible_rect().size
     # Escalar joystick.
     joystick_radius = 100.0 * scale
     # Reposicionar joystick en la esquina inferior izquierda.

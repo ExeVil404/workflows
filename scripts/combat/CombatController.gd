@@ -148,7 +148,7 @@ func start_dodge(direction: Vector3) -> bool:
         health.force_invulnerable(dodge_invulnerable_seconds)
 
     # Finalizar esquiva tras su duración.
-    var t = create_timer()
+    var t = Timer.new()
     t.wait_time = 0.4
     t.one_shot = true
     t.timeout.connect(func(): _end_dodge())

@@ -17,7 +17,7 @@ reward_granted(item: String, amount: int, xp: int)
 @export var reward_item: String = "Poción de vida"
 @export var reward_amount: int = 1
 @export var reward_xp: int = 50
-@export var open_animation: str = "open"
+@export var open_animation: String = "open"
 
 # --- Nodos internos ----------------------------------------------------------
 @onready var interaction_area: Area3D = $InteractionArea
