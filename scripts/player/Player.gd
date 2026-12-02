@@ -94,7 +94,7 @@ func _ready() -> void:
 	if hitbox:
 		hitbox.monitoring = false
 		hitbox.monitorable = false
-	current_state = State.IDLE)
+	current_state = State.IDLE
 	print("Player: listo. Estado=", current_state)
 
 func _physics_process(delta: float) -> void:
@@ -186,19 +186,19 @@ func _process_idle(delta: float) -> void:
 
 	# Transiciones.
 	if _is_dead():
-		current_state = State.DEAD)
+		current_state = State.DEAD
 		return
 	if _is_hit_reaction():
-		current_state = State.HIT)
+		current_state = State.HIT
 		return
 	if Input.is_action_just_pressed("dodge") and _can_dodge():
-		current_state = State.DODGE)
+		current_state = State.DODGE
 		return
 	if Input.is_action_just_pressed("attack") and can_attack:
-		current_state = State.ATTACK)
+		current_state = State.ATTACK
 		return
 	if velocity_input.length() > 0.1:
-		current_state = State.MOVE)
+		current_state = State.MOVE
 		return
 
 	_apply_facing_rotation(delta)
@@ -210,19 +210,19 @@ func _process_move(delta: float) -> void:
 
 	# Transiciones.
 	if _is_dead():
-		current_state = State.DEAD)
+		current_state = State.DEAD
 		return
 	if _is_hit_reaction():
-		current_state = State.HIT)
+		current_state = State.HIT
 		return
 	if Input.is_action_just_pressed("dodge") and _can_dodge():
-		current_state = State.DODGE)
+		current_state = State.DODGE
 		return
 	if Input.is_action_just_pressed("attack") and can_attack:
-		current_state = State.ATTACK)
+		current_state = State.ATTACK
 		return
 	if velocity_input.length() <= 0.1:
-		current_state = State.IDLE)
+		current_state = State.IDLE
 		return
 
 	_apply_facing_rotation(delta)
@@ -238,9 +238,9 @@ func _process_attack(delta: float) -> void:
 	# Transición: volver a IDLE/MOVE al terminar el ataque.
 	if attack_timer <= 0 and hitbox_timer <= 0:
 		if velocity_input.length() > 0.1:
-			current_state = State.MOVE)
+			current_state = State.MOVE
 		else:
-			current_state = State.IDLE)
+			current_state = State.IDLE
 		return
 
 	# Rotar hacia la dirección de ataque (frente por defecto).
@@ -253,9 +253,9 @@ func _process_dodge(delta: float) -> void:
 		# Fin de la esquiva.
 		_end_dodge()
 		if velocity_input.length() > 0.1:
-			current_state = State.MOVE)
+			current_state = State.MOVE
 		else:
-			current_state = State.IDLE)
+			current_state = State.IDLE
 		return
 
 func _process_hit(delta: float) -> void:
@@ -264,11 +264,11 @@ func _process_hit(delta: float) -> void:
 
 	if hit_reaction_timer <= 0:
 		if _is_dead():
-			current_state = State.DEAD)
+			current_state = State.DEAD
 		elif velocity_input.length() > 0.1:
-			current_state = State.MOVE)
+			current_state = State.MOVE
 		else:
-			current_state = State.IDLE)
+			current_state = State.IDLE
 
 func _process_dead(delta: float) -> void:
 	velocity = Vector3.ZERO
@@ -482,12 +482,12 @@ func respawn_at(position: Vector3) -> void:
 	hit_reaction_timer = 0
 	if health:
 		health.respawn(position)
-	current_state = State.IDLE)
+	current_state = State.IDLE
 	print("Player: respawn en ", position)
 
 # Señales de Health.
 func _on_health_died() -> void:
-	current_state = State.DEAD)
+	current_state = State.DEAD
 
 func _on_health_respawned() -> void:
 	# Se gestiona desde respawn_at.
@@ -496,4 +496,4 @@ func _on_health_respawned() -> void:
 func _on_health_damaged(amount: int, current: int) -> void:
 	hit_taken.emit(amount, current)
 	if current_state != State.DEAD:
-		current_state = State.HIT)
+		current_state = State.HIT

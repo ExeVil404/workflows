@@ -183,7 +183,7 @@ func _apply_viewport_settings() -> void:
 	var w = clamp(int(base_w * config.internal_resolution_percent / 100.0), 160, 1920)
 	var h = clamp(int(base_h * config.internal_resolution_percent / 100.0), 144, 1080)
 	pixel_viewport.size = Vector2i(w, h)
-	pixel_viewport.usage = Viewport.UPDATE_ALWAYS
+	pixel_viewport.usage = Viewport.UPDATE_WHEN_VISIBLE
 	# Filtro nearest (sin suavizado) para el aspecto pixelado.
 	# Nota: el filtrado real se aplica en el shader/ViewportTexture.
 	config.internal_width = w
@@ -238,7 +238,7 @@ func _update_metrics(delta: float) -> void:
 		config.record_frame(delta, fps, frame_time)
 		config.set_counters(objects_count, enemies_count)
 		# Memoria disponible (solo si la API del dispositivo la expone).
-		var mem = int(Performance.get_monitor(Performance.MEMORY_AVAILABLE))
+		var mem = int(Performance.get_monitor("MEMORY_AVAILABLE"))
 		config.set_available_memory_mb(mem)
 		available_memory_mb = mem
 
