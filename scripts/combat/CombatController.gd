@@ -1,4 +1,5 @@
 extends Node
+class_name CombatController
 
 # CombatController - Coordinador de combate cuerpo a cuerpo.
 # Gestiona: combo de 3 golpes con ventana configurable y reset por timeout,

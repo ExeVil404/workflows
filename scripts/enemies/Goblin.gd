@@ -86,7 +86,7 @@ func _ready() -> void:
 		health.damaged.connect(_on_health_damaged)
 	# Buscar jugador.
 	_find_player()
-	_set_state(State.IDLE)
+	current_state = State.IDLE)
 	print("Goblin: listo. Estado=", current_state)
 
 func _physics_process(delta: float) -> void:
@@ -157,26 +157,26 @@ func _on_exit_state(old_state: State) -> void:
 
 func _process_idle(delta: float) -> void:
 	if _is_dead():
-		_set_state(State.DEAD)
+		current_state = State.DEAD)
 		return
 	if health and health.get_hp_percent() < 1.0 and health.get_hp_percent() > 0:
 		# Recibir daño reciente -> HIT (manejado por señal).
 		pass
 	if _player_detected():
-		_set_state(State.DETECT)
+		current_state = State.DETECT)
 		return
 	# Pasar a patrulla tras un breve idle.
 	patrol_timer -= delta
 	if patrol_timer <= 0:
-		_set_state(State.PATROL)
+		current_state = State.PATROL)
 		return
 
 func _process_patrol(delta: float) -> void:
 	if _is_dead():
-		_set_state(State.DEAD)
+		current_state = State.DEAD)
 		return
 	if _player_detected():
-		_set_state(State.DETECT)
+		current_state = State.DETECT)
 		return
 
 	var dir = (patrol_target - global_position)
@@ -184,7 +184,7 @@ func _process_patrol(delta: float) -> void:
 	if dir.length() < 0.5:
 		# Llegó al objetivo de patrulla, elegir nuevo o esperar.
 		patrol_timer = 1.5
-		_set_state(State.IDLE)
+		current_state = State.IDLE)
 		return
 
 	dir = dir.normalized()
@@ -202,27 +202,27 @@ func _process_patrol(delta: float) -> void:
 
 func _process_detect(delta: float) -> void:
 	if _is_dead():
-		_set_state(State.DEAD)
+		current_state = State.DEAD)
 		return
 	if not _player_detected():
 		time_since_saw_player += delta
 		if time_since_saw_player > 2.0:
-			_set_state(State.IDLE)
+			current_state = State.IDLE)
 			patrol_timer = 1.0
 			return
 	else:
 		time_since_saw_player = 0
-		_set_state(State.CHASE)
+		current_state = State.CHASE)
 		return
 
 func _process_chase(delta: float) -> void:
 	if _is_dead():
-		_set_state(State.DEAD)
+		current_state = State.DEAD)
 		return
 	if not _player_detected():
 		time_since_saw_player += delta
 		if time_since_saw_player > 3.0:
-			_set_state(State.IDLE)
+			current_state = State.IDLE)
 			patrol_timer = 1.0
 			return
 	else:
@@ -230,7 +230,7 @@ func _process_chase(delta: float) -> void:
 
 	var dist = global_position.distance_to(player.global_position)
 	if dist <= attack_distance and attack_timer <= 0:
-		_set_state(State.ATTACK)
+		current_state = State.ATTACK)
 		return
 
 	_update_navigation_path()
@@ -247,11 +247,11 @@ func _process_chase(delta: float) -> void:
 
 func _process_attack(delta: float) -> void:
 	if _is_dead():
-		_set_state(State.DEAD)
+		current_state = State.DEAD)
 		return
 	var dist = global_position.distance_to(player.global_position)
 	if dist > attack_distance * 1.5:
-		_set_state(State.CHASE)
+		current_state = State.CHASE)
 		return
 	if attack_timer > 0:
 		# Esperar a que termine el ataque.
@@ -393,7 +393,7 @@ func take_damage(amount: int) -> void:
 
 # Señales de Health.
 func _on_health_died() -> void:
-	_set_state(State.DEAD)
+	current_state = State.DEAD)
 	if game_manager and game_manager.has_method("register_enemy_defeated"):
 		game_manager.register_enemy_defeated()
 	died.emit(xp_value)
@@ -402,4 +402,4 @@ func _on_health_died() -> void:
 func _on_health_damaged(amount: int, current: int) -> void:
 	damaged.emit(amount, current)
 	if current_state != State.DEAD:
-		_set_state(State.HIT)
+		current_state = State.HIT)

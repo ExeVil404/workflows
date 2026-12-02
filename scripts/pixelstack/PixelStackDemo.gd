@@ -17,8 +17,8 @@ signal metric_updated(snapshot: Dictionary)
 
 # --- Nodos (@onready en escena PixelStackDemo.tscn) --------------------------
 @onready var demo_objects_container: Node3D = $DemoObjects
-@onready var viewport_container: ViewportContainer = $ViewportContainer
-@onready var pixel_viewport: Viewport = $ViewportContainer/PixelViewport
+@onready var viewport_container: SubViewportContainer = $SubViewportContainer
+@onready var pixel_viewport: SubViewport = $SubViewportContainer/PixelViewport
 @onready var metrics_label: Label = $MetricsLabel
 
 # --- Referencias -------------------------------------------------------------
@@ -183,7 +183,7 @@ func _apply_viewport_settings() -> void:
 	var w = clamp(int(base_w * config.internal_resolution_percent / 100.0), 160, 1920)
 	var h = clamp(int(base_h * config.internal_resolution_percent / 100.0), 144, 1080)
 	pixel_viewport.size = Vector2i(w, h)
-	pixel_viewport.usage = Viewport.USAGE_2D
+	pixel_viewport.usage = Viewport.UPDATE_ALWAYS
 	# Filtro nearest (sin suavizado) para el aspecto pixelado.
 	# Nota: el filtrado real se aplica en el shader/ViewportTexture.
 	config.internal_width = w
@@ -253,7 +253,7 @@ func _format_metrics(snap: Dictionary) -> String:
 		mem_str = "%d MB" % snap.available_memory_mb
 	var shadows := "Sí" if snap.shadows_enabled else "No"
 	var effects := "Sí" if snap.effects_enabled else "No"
-	var text := "Modo: %s\n" % snap.mode
+	var text: String = "Modo: %s\n" % snap.mode
 	text += "FPS: %.1f\n" % snap.fps
 	text += "Frame: %.1f ms\n" % snap.frame_time_ms
 	text += "Res interna: %d%% (%dx%d)\n" % [snap.internal_resolution_percent, snap.internal_width, snap.internal_height]
