@@ -77,7 +77,7 @@ func _load_settings() -> void:
 	control_size_label.text = "Tamaño controles: %d%%" % [settings.control_size_percent]
 	volume_slider.value = settings.volume_master
 	volume_label.text = "Volumen: %.0f%%" % [settings.volume_master * 100]
-	shadows_check.pressed = settings.shadows_enabled
+	shadows_check.button_pressed = settings.shadows_enabled
 	_select_preset(settings.graphics_preset)
 
 # --- Cambios -----------------------------------------------------------------

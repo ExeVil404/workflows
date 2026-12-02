@@ -248,35 +248,21 @@ func _notify_metrics() -> void:
 		metric_updated.emit(snap)
 
 func _format_metrics(snap: Dictionary) -> String:
-	var mem_str = "N/D"
+	var mem_str := "N/D"
 	if snap.available_memory_mb >= 0:
-		mem_str = "%d MB" % [snap.available_memory_mb]
-	return (
-		"Modo: %s\n"
-		"FPS: %.1f\n"
-		"Frame: %.1f ms\n"
-		"Res interna: %d%% (%dx%d)\n"
-		"Píxel: %d | Capas: %d\n"
-		"Sombras: %s | Efectos: %s\n"
-		"Objetos: %d | Enemigos: %d\n"
-		"Memoria: %s\n"
-		"Dist. cámara: %.1f"
-	) % [
-		snap.mode,
-		snap.fps,
-		snap.frame_time_ms,
-		snap.internal_resolution_percent,
-		snap.internal_width,
-		snap.internal_height,
-		snap.pixel_size,
-		snap.stack_layers,
-		"Sí" if snap.shadows_enabled else "No",
-		"Sí" if snap.effects_enabled else "No",
-		snap.objects_count,
-		snap.enemies_count,
-		mem_str,
-		snap.camera_distance,
-	]
+		mem_str = "%d MB" % snap.available_memory_mb
+	var shadows := "Sí" if snap.shadows_enabled else "No"
+	var effects := "Sí" if snap.effects_enabled else "No"
+	var text := "Modo: %s\n" % snap.mode
+	text += "FPS: %.1f\n" % snap.fps
+	text += "Frame: %.1f ms\n" % snap.frame_time_ms
+	text += "Res interna: %d%% (%dx%d)\n" % [snap.internal_resolution_percent, snap.internal_width, snap.internal_height]
+	text += "Píxel: %d | Capas: %d\n" % [snap.pixel_size, snap.stack_layers]
+	text += "Sombras: %s | Efectos: %s\n" % [shadows, effects]
+	text += "Objetos: %d | Enemigos: %d\n" % [snap.objects_count, snap.enemies_count]
+	text += "Memoria: %s\n" % mem_str
+	text += "Dist. cámara: %.1f" % snap.camera_distance
+	return text
 
 # --- API pública -------------------------------------------------------------
 
